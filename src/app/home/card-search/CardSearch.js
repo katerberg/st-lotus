@@ -10,6 +10,7 @@ import CardImage from '@/common/CardImage';
 import useCardStats from '@/hooks/useCardStats';
 import DetailsButton from '@/app/details/DetailsButton';
 import Suggestion from '@/app/details/Suggestion';
+import OldDraftsNotice from '@/app/details/OldDraftsNotice';
 
 const SearchTextField = styled(TextField)({
   '& label': {
@@ -25,7 +26,7 @@ const SearchTextField = styled(TextField)({
 
 export default function CardSearch() {
   const [searchText, setSearchText] = useState('Black Lotus');
-  const {stats, loadingStats, cardImage, cardBackFaceImage, suggestion} = useCardStats(searchText);
+  const {stats, loadingStats, cardImage, cardBackFaceImage, suggestion, isOldDraftData} = useCardStats(searchText);
 
   const handleSearchTextChange = e => {
     setSearchText(e.target.value);
@@ -75,6 +76,7 @@ export default function CardSearch() {
         variant="standard"
       />
       <Suggestion onAcceptSuggestion={handleAcceptSuggestion} stats={stats} suggestion={suggestion} />
+      <OldDraftsNotice show={isOldDraftData} />
       <Grid container
         flexDirection="row"
         sx={{marginTop: '20px'}}

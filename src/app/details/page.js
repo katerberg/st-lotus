@@ -6,6 +6,7 @@ import InputAdornment from '@mui/material/InputAdornment';
 import SearchIcon from '@mui/icons-material/Search';
 import React, {useCallback, useEffect, useState} from 'react';
 import Suggestion from './Suggestion';
+import OldDraftsNotice from './OldDraftsNotice';
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import {styled} from '@mui/system';
@@ -40,7 +41,7 @@ export default function Details() {
     setSearchText(card);
     document.title = 'St Lotus | ' + card;
   }, [card]);
-  const {stats, loadingStats, cardImage, cardBackFaceImage, suggestion, suggestions} = useCardStats(
+  const {stats, loadingStats, cardImage, cardBackFaceImage, suggestion, suggestions, isOldDraftData} = useCardStats(
     searchText,
     !isPremier,
   );
@@ -137,6 +138,7 @@ export default function Details() {
           suggestion={suggestion?.error ? suggestion : {knownCard: stats?.numberAvailable, suggestion: suggestions[0]}}
         />
       )}
+      <OldDraftsNotice show={!loadingStats && isOldDraftData} />
       <Grid container flexDirection="row" item sx={{marginTop: '20px'}}>
         <Hidden mdUp>
           <Grid item xs={12}>

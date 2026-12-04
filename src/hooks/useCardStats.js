@@ -14,6 +14,7 @@ const useCardStats = (searchText, includeOldDrafts = false) => {
     numberTaken: 69,
   });
   const [loadingStats, setLoadingStats] = useState(false);
+  const [isOldDraftData, setIsOldDraftData] = useState(false);
   const [cardImage, setCardImage] = useState(
     'https://cards.scryfall.io/normal/front/b/3/b3a69a1c-c80f-4413-a6fd-ae54cabbce28.jpg?1559591595',
   );
@@ -33,7 +34,24 @@ const useCardStats = (searchText, includeOldDrafts = false) => {
     (async () => {
       try {
         setLoadingStats(true);
-        const {data} = await getCardStats(searchText.trim());
+        const {data: recentData} = await getCardStats(searchText.trim());
+        let data = recentData;
+        let usedOldDrafts = false;
+        if (!data.numberTaken && !includeOldDrafts) {
+          // Not picked in recent drafts; fall back to the full history if it has a match
+          try {
+            const {data: allTimeData} = await axios.get(
+              `${config.API_CARD_URL}${encodeURIComponent(searchText.trim())}`,
+            );
+            if (allTimeData?.numberTaken) {
+              data = allTimeData;
+              usedOldDrafts = true;
+            }
+          } catch (e) {
+            // Keep the recent result if the full-history lookup fails
+          }
+        }
+        setIsOldDraftData(usedOldDrafts);
         if (!data.numberTaken) {
           setStats(data);
           setSuggestion({knownCard: true, suggestion: data.suggestion});
@@ -81,12 +99,13 @@ const useCardStats = (searchText, includeOldDrafts = false) => {
           }
         }
         setStats(null);
+        setIsOldDraftData(false);
         setLoadingStats(false);
       }
     })();
-  }, [searchText, getCardStats]);
+  }, [searchText, getCardStats, includeOldDrafts]);
 
-  return {stats, loadingStats, cardImage, cardBackFaceImage, suggestion, suggestions};
+  return {stats, loadingStats, cardImage, cardBackFaceImage, suggestion, suggestions, isOldDraftData};
 };
 
 export default useCardStats;
