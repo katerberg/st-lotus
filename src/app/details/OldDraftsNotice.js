@@ -12,7 +12,7 @@ export default function OldDraftsNotice({show}) {
       sx={{margin: '20px 20px 0'}}
       variant="subtitle1"
     >
-      {'This card hasn’t been picked in recent drafts. These stats are from older drafts and are not recent.'}
+      {'This card hasn’t been picked in recent drafts. These stats are from older drafts.'}
     </Typography>
   );
 }
