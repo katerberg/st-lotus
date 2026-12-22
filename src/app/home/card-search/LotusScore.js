@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React, {useState} from 'react';
 import {styled} from '@mui/system';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import InfoIcon from '@mui/icons-material/Info';
 import Typography from '@mui/material/Typography';
@@ -62,12 +63,20 @@ export default function LotusScore({lotusScore}) {
           onClose={handleClose}
           open={Boolean(anchorEl)}
         >
-        <Typography sx={{p: 2}}>
-          {'A card’s Lotus Score is a value between 0 and 100.'}
-        </Typography>
-        <Typography sx={{p: 2}}>
-          {'It is a single value that indicates how and when a card is taken in the history of VRD.'}
-        </Typography>
+        <Box sx={{maxWidth: 420, p: 2}}>
+          <Typography paragraph>
+            {'A card’s Lotus Score indicates how early and how often it is taken in VRD drafts. Higher is better, up to 100.'}
+          </Typography>
+          <Typography paragraph>
+            {'Lotus Score = (376 − adjusted pick) ÷ 376 × 100'}
+          </Typography>
+          <Typography paragraph>
+            {'Adjusted pick is the card’s average pick across every draft it was legal for, counting each draft where it went untaken as pick 376.'}
+          </Typography>
+          <Typography>
+            {'Recent stats use drafts from the last two years. Scores below 0 are shown as 0.'}
+          </Typography>
+        </Box>
       </Popover>
       </Typography>
       <StatTypography
